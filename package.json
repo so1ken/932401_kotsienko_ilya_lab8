@@ -1,0 +1,19 @@
+{
+  "name": "932401_kotsienko_ilya_lab8",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №8. Итоговый мини-проект: трекер привычек",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "author": "Коциенко Илья Игоревич",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

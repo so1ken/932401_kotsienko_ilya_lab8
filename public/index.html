@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Трекер привычек: ежедневные отметки, серии и календарь">
+  <title>Трекер привычек</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Трекер привычек</a>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="about.html">О проекте</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-ghost" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="summary" aria-label="Сводка">
+      <dl class="summary-list">
+        <div class="summary-item">
+          <dt>Привычек</dt>
+          <dd id="stat-habits">0</dd>
+        </div>
+        <div class="summary-item">
+          <dt>Выполнено сегодня</dt>
+          <dd id="stat-done">0</dd>
+        </div>
+        <div class="summary-item">
+          <dt>Лучшая серия</dt>
+          <dd id="stat-streak">0</dd>
+        </div>
+      </dl>
+      <p class="today" id="today-label"></p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab" role="tab" id="tab-habits" aria-controls="panel-habits" aria-selected="true" type="button">Привычки</button>
+      <button class="tab" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" type="button">Календарь</button>
+    </div>
+
+    <section class="panel" id="panel-habits" role="tabpanel" aria-labelledby="tab-habits">
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Поиск</label>
+          <input id="search" type="search" placeholder="Название привычки" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter">Показать</label>
+          <select id="filter">
+            <option value="all">Все привычки</option>
+            <option value="pending">Не выполнены сегодня</option>
+            <option value="done">Выполнены сегодня</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="add-btn" type="button">Новая привычка</button>
+      </div>
+
+      <p class="empty" id="empty" hidden></p>
+      <ul class="habit-list" id="habit-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+      <div class="toolbar">
+        <div class="field">
+          <label for="calendar-habit">Привычка</label>
+          <select id="calendar-habit"></select>
+        </div>
+      </div>
+
+      <div class="calendar" id="calendar" hidden>
+        <div class="calendar-head">
+          <button class="btn btn-ghost" id="prev-month" type="button" aria-label="Предыдущий месяц">&larr;</button>
+          <h2 id="month-title" aria-live="polite"></h2>
+          <button class="btn btn-ghost" id="next-month" type="button" aria-label="Следующий месяц">&rarr;</button>
+        </div>
+        <table class="calendar-table" aria-labelledby="month-title">
+          <thead>
+            <tr>
+              <th scope="col" abbr="Понедельник">Пн</th>
+              <th scope="col" abbr="Вторник">Вт</th>
+              <th scope="col" abbr="Среда">Ср</th>
+              <th scope="col" abbr="Четверг">Чт</th>
+              <th scope="col" abbr="Пятница">Пт</th>
+              <th scope="col" abbr="Суббота">Сб</th>
+              <th scope="col" abbr="Воскресенье">Вс</th>
+            </tr>
+          </thead>
+          <tbody id="calendar-body"></tbody>
+        </table>
+        <p class="hint">Нажмите на день, чтобы поставить или снять отметку. Будущие дни недоступны.</p>
+      </div>
+      <p class="empty" id="calendar-empty" hidden>Сначала добавьте хотя бы одну привычку.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Лабораторная работа №8 · Коциенко Илья Игоревич · группа 932401</p>
+    </div>
+  </footer>
+
+  <dialog id="habit-dialog" aria-labelledby="habit-dialog-title">
+    <form id="habit-form" method="dialog" novalidate>
+      <h2 id="habit-dialog-title">Новая привычка</h2>
+      <div class="field">
+        <label for="habit-name">Название</label>
+        <input id="habit-name" name="name" type="text" maxlength="60" required autocomplete="off" aria-describedby="habit-error">
+      </div>
+      <p class="form-error" id="habit-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="habit-cancel" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Удалить привычку?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel">Отмена</button>
+        <button class="btn btn-danger" value="confirm">Удалить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

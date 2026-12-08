@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О проекте — Трекер привычек</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Трекер привычек</a>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="about.html" aria-current="page">О проекте</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn-ghost" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+
+  <main id="main" class="container prose">
+    <h1>О проекте</h1>
+    <p>Лабораторная работа №8 по дисциплине «Web-технологии». Вариант 10 — трекер привычек с ежедневными отметками.</p>
+
+    <h2>Возможности</h2>
+    <ul>
+      <li>создание, просмотр, редактирование и удаление привычек;</li>
+      <li>отметка «выполнено» на сегодня и в календаре за прошлые дни;</li>
+      <li>подсчёт текущей серии (streak) средствами SQL;</li>
+      <li>прогресс-бар за последние 7 дней для каждой привычки;</li>
+      <li>поиск и фильтрация по статусу на сегодня;</li>
+      <li>светлая и тёмная темы.</li>
+    </ul>
+
+    <h2>Как считается серия</h2>
+    <p>Серия — это число подряд идущих дней с отметками, заканчивающихся сегодня или вчера. Если сегодня привычка ещё не отмечена, серия не обнуляется до конца дня. Пропуск целого дня сбрасывает серию в ноль.</p>
+
+    <h2>Технологии</h2>
+    <p>HTML5, CSS3, JavaScript (ES6+), Node.js, Express, SQLite (<code>node:sqlite</code>).</p>
+
+    <p><a class="btn btn-primary" href="index.html">К трекеру</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Лабораторная работа №8 · Коциенко Илья Игоревич · группа 932401</p>
+    </div>
+  </footer>
+</body>
+</html>
